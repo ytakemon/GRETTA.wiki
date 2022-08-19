@@ -16,11 +16,22 @@ wget https://github.com/ytakemon/GRETA/blob/main/Additional_DepMap_data_versions
 wget https://github.com/ytakemon/GRETA/blob/main/Additional_DepMap_data_versions/22Q1/GRETA_DepMap_22Q2_data.tar.gz
 ```
 
+
+## Q: How do I interpret the genetic screening results from `GI_screen()`?
+**A:** Coming soon...
+
+
+## Q: How do I interpret the essentiality network results from `coessential_map()`?
+**A:** Coming soon...
+
+
 ## Q: How do you determine zygosity?
 **A:** Coming soon...
 
+
 ## Q: How do I perform context-specific genetic screens or essentiality network analyses?
 **A:** Coming soon...
+
 
 ## Q: Wasn't this package called GINI or GINIR? Why the name change?
 **A:** Yes this package used to be called GINI, then GINIR, and now GRETA. 
