@@ -7,13 +7,13 @@ Below are several common questions. More will be added as similar issues arise i
 **A:** Currently, one DepMap version will be prepared and accessible on this GitHub page per year. Please download the following version using the code provided below:
 ```
 # 20Q1
-wget wget https://github.com/ytakemon/GRETA/raw/main/GRETA_DepMap_20Q1_data.tar.gz
+wget https://github.com/ytakemon/GRETA/raw/main/GRETA_DepMap_20Q1_data.tar.gz
 
 # 21Q4
-wget https://github.com/ytakemon/GRETA/blob/main/Additional_DepMap_data_versions/21Q4/GRETA_DepMap_21Q4_data.tar.gz
+wget https://github.com/ytakemon/GRETA/raw/main/Additional_DepMap_data_versions/21Q4/GRETA_DepMap_21Q4_data.tar.gz
 
 # 22Q2
-wget https://github.com/ytakemon/GRETA/blob/main/Additional_DepMap_data_versions/22Q1/GRETA_DepMap_22Q2_data.tar.gz
+wget https://github.com/ytakemon/GRETA/raw/main/Additional_DepMap_data_versions/22Q1/GRETA_DepMap_22Q2_data.tar.gz
 ```
 
 
