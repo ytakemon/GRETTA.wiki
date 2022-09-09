@@ -5,14 +5,14 @@ Below are several common questions. More will be added as similar issues arise i
 * [Interpret genetic screen results](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-how-to-interpret-the-genetic-screening-results-from-gi_screen)
 * [Interpret essentiality network results](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-how-to-interpret-the-essentiality-network-results-from-coessential_map)
 * [Determine zygosity](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-how-does-greta-determine-zygosity)
-* [Perform context-specific analyses](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-how-to-perform-context-specific-genetic-screens-or-essentiality-network-analyses)
+* [Perform context-specific analyses](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-how-can-context-specific-genetic-screens-or-essentiality-network-analyses-be-performed)
 * [Using the Singularity container](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-how-to-run-singularity)
 * [GINI, GINIR, GRETA?](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-wasnt-this-package-called-gini-or-ginir-why-the-name-change)
 
 ***
 
 ## Q: How to cite this package?
-**A:** A manuscript is currently being prepared this section will be updated upon publication. For now, please run `citaiton("GRETA")` in R for full citation including the DOI ([10.5281/zenodo.6940757](https://doi.org/10.5281/zenodo.6940757)).
+**A:** A manuscript is currently being prepared. This section will be updated upon publication. For now, please run citation("GRETA")` in R for full citation including the DOI ([10.5281/zenodo.6940757](https://doi.org/10.5281/zenodo.6940757)).
 
 ## Q: How to download and use other versions of DepMap data?
 **A:** Currently, one DepMap version will be prepared and accessible on this GitHub page per year. Please download the following version using the code provided below:
@@ -40,15 +40,46 @@ wget https://github.com/ytakemon/GRETA/raw/main/Additional_DepMap_data_versions/
 **A:** Coming soon...
 
 
-## Q: How to perform context-specific genetic screens or essentiality network analyses?
+## Q: How can context-specific genetic screens or essentiality network analyses be performed?
 **A:** Coming soon...
 
+***
+
 ## Q: How to run Singularity?
+**A:** For this you will need to install Singularity. Please refer to their [documentation](https://docs.sylabs.io/guides/3.5/user-guide/quick_start.html#quick-installation-steps).
+
+Once Singularity is installed, follow these steps on your command line/terminal to interact with R sessions. 
+
+```
+# Pull GRETA container from Sylabs
+$ singularity pull --arch amd64 library://ytakemon/greta/greta:0.4.1
+
+# Open interactive container
+# singularity shell greta_0.4.1.sif
+```
+
+Inside the container:
+```
+# Open pre-configured R
+Singularity> R
+```
+
+Within R:
+```
+# DepMap data are pre-installed into the container and can be found here:
+list.files("/home/GRETA/data/20Q1/data/")
+
+# Necessary packages have already been installed, and thus can be loaded directly
+library(GRETA)
+library(tidyverse)
+```
+
+***
 
 ## Q: Wasn't this package called GINI or GINIR? Why the name change?
-**A:** Yes this package used to be called GINI, then GINIR, and now GRETA. 
+**A:** Yes, this package used to be called GINI, then GINIR, and now GRETA. 
 
-**TLDR version:** Some people (who matter) told me that they didn't like it, so I pivoted to make people happy. 
+**TLDR version:** Some people (who matter) told me they didn't like the name, so I pivoted to make people happy. 
 
 **Long version:** My Ph.D. committee member pointed out that GINI (Genetic Interaction Network Identifier) was an overused acronym, which was true (see [Gini coefficient](https://en.wikipedia.org/wiki/Gini_coefficient), [GINI impurity for decision trees](https://en.wikipedia.org/wiki/Decision_tree_learning#Gini_impurity), etc.)... As a result, I stuck an `R` behind the name, GINIR (Genetic Interaction Network IdentifieR), to give it an R-programming vibe, which my PI said sounded weird (He pronounced it 
 "Guh-nerr"). So then I re-re-named the package to GRETA (Genetic inteRaction and EssenTiality mApper), and people generally seem to react positively to it. I am hoping that GRETA sticks!  
