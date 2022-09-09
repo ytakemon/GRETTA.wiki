@@ -117,7 +117,7 @@ library(tidyverse)
 
 ## Q: How can context-specific genetic screens or essentiality network analyses be performed?
 
-For the genetic interaction screen, context-specific cell lines can be selected in two ways: 
+For the **genetic interaction screen**, context-specific cell lines can be selected in two ways: 
 1. Using optional arguments provided in `select_cell_lines()`. See `?select_cell_lines` in R for more info.
 
 ```
@@ -151,4 +151,43 @@ screen_results <- GI_screen(
   test = FALSE)
 ```
 
+For the **essentiality network analysis**, context-specific cell lines can be selected in two ways: 
+1. Using optional arguments provided in `coessential_map()`. See `?coessential_map` in R for more info.
+
+```
+# List of optional arguments 
+coessential_map(
+       Input_gene = NULL,
+       Input_disease = NULL,
+       Input_cell_lines = NULL,
+       core_num = NULL,
+       output_dir = NULL,
+       data_dir = NULL,
+       output_filename = NULL,
+       test = FALSE
+     )
+
+# Example essentiality analysis for ARID1A in Lung Cancer cell lines only:
+res <- coessential_map(
+       Input_gene = "ARID1A",
+       Input_disease = "Lung Cancer,
+       core_num = 4,
+       output_dir = "path/to/results/folder/", # Will save your results here as well as in the variable
+       data_dir = G"/path/to/DepMap_data/",
+     )
+```
+1. Manual selection
+```
+# If you already have specific cell lines groups in mind for , you can also manually set them:
+
+custom_line_list <- c("ACH-000001", "ACH-000002", "ACH-000003",...)
+
+res <- coessential_map(
+       Input_gene = "ARID1A",
+       Input_cell_lines = custom_line_list,
+       core_num = 4,
+       output_dir = "path/to/results/folder/", # Will save your results here as well as in the variable
+       data_dir = G"/path/to/DepMap_data/",
+     )
+```
  
