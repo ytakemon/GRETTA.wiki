@@ -14,7 +14,7 @@ Below are several common questions. More will be added as similar issues arise i
 ## Q: How to cite this package?
 **A:** A manuscript is currently being prepared this section will be updated upon publication. For now, please run `citaiton("GRETA")` in R for full citation including the DOI ([10.5281/zenodo.6940757](https://doi.org/10.5281/zenodo.6940757)).
 
-## Q: Ho to download and use other versions of DepMap data?
+## Q: How to download and use other versions of DepMap data?
 **A:** Currently, one DepMap version will be prepared and accessible on this GitHub page per year. Please download the following version using the code provided below:
 ```
 # 20Q1
