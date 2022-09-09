@@ -23,12 +23,17 @@ Specific applications:
 **A:** A manuscript is currently being prepared. This section will be updated upon publication. For now, please run citation("GRETA")` in R for full citation including the DOI ([10.5281/zenodo.6940757](https://doi.org/10.5281/zenodo.6940757)).
 
 ## Q: How does GRETA determine zygosity?
-**A:** Coming soon...
+**A:** Copy number (CN) data by DepMap is provided as log2(relative CN + 1) so that a diploid cell with two alleles with be one. We infer zygosity by binning CN based on hard thresholds that we have set and the following thresholds are:
+ 
+* Amplified >= 1.25
+* Neutral < 1.25 & >= 0.75 
+* Shallow loss < 0.75 & > 0.25
+* Deep loss <= 0.25
 
 ## Q: Wasn't this package called GINI or GINIR? Why the name change?
 **A:** Yes, this package used to be called GINI, then GINIR, and now GRETA. 
 
-**TLDR version:** Some people (who matter) told me they didn't like the name, so I pivoted to make people happy. 
+**TLDR version:** People (who decides the fate of my PhD candidacy) told me they didn't like the name, so I pivoted as I am a people pleaser.
 
 **Long version:** My Ph.D. committee member pointed out that GINI (Genetic Interaction Network Identifier) was an overused acronym, which was true (see [Gini coefficient](https://en.wikipedia.org/wiki/Gini_coefficient), [GINI impurity for decision trees](https://en.wikipedia.org/wiki/Decision_tree_learning#Gini_impurity), etc.)... As a result, I stuck an `R` behind the name, GINIR (Genetic Interaction Network IdentifieR), to give it an R-programming vibe, which my PI said sounded weird (He pronounced it 
 "Guh-nerr"). So then I re-re-named the package to GRETA (Genetic inteRaction and EssenTiality mApper), and people generally seem to react positively to it. I am hoping that GRETA sticks! 
@@ -54,11 +59,29 @@ wget https://github.com/ytakemon/GRETA/raw/main/Additional_DepMap_data_versions/
 
 # Interpreting results:
 ## Q: How to interpret the genetic screening results from `GI_screen()`?
-**A:** Coming soon...
+**A:** Output from `GI_screen()` provides a data frame with a list of all screened genes and their Interaction_score. A positive Interaction_score indicates a lethal genetic interaction and a negative Interaction score indicates an alleviating interaction. Users can set thresholds of their choosing but we suggest starting with the following filters to discover candidate interactors: 
 
+```
+screen_results %>% 
+  filter(
+    Pval < 0.05,
+    Mutant_median > 0.3 | Control_median > 0.3,
+    abs(log2FC_by_median) > 0.5) %>%
+  arrange(-Interaction_score)
+```
+
+References for understanding genetic interaction networks:
+* [Mair, B., et al. Curr Opin Genet Dev. 2019](https://doi.org/10.1016/j.gde.2019.03.002)
+* [Mani, R., et al. PNAS. 2008](https://doi.org/10.1073/pnas.0712255105)
+* Tsherniak, A., et al. Cell. 2017](https://doi.org/10.1016/j.cell.2017.06.010)
 
 ## Q: How to interpret the essentiality network results from `coessential_map()`?
-**A:** Coming soon...
+**A:** Output from `coessential_map()` provides a data frame with Pearson correlation coefficient output of each pair-wise comparison against a user's gene of interest. The `estimate` column provide the coefficient score thus a score of 1 incidates a perfect correlation  (co-essential genes) and a score of -1 indicates a perfect anti-correlation (anti-essential gene). A gene is considered to be a candidate co-/anti-essential gene if p-value < 0.05 and passed the inflection point of the positive and negative curves.
+
+References for understanding essential gene networks:
+* [Wainberg et al. Nat. Genet. 2021](https://doi.org/10.1038/s41588-021-00840-z)
+* [Pan, J., et al. Cell Systems. 2019](https://doi.org/10.1016/j.cels.2018.04.011)
+* [Kim, E., et al. Life Sci. Alliance. 2019](https://doi.org/10.26508/lsa.201800278)
 
 ***
 
