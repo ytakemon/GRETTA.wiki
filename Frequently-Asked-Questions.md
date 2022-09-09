@@ -1,5 +1,21 @@
 Below are several common questions. More will be added as similar issues arise in the [issues section](https://github.com/ytakemon/GRETA/issues).
 
+* []
+* []
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Q: How do I cite this package?
 **A:** A manuscript is currently being prepared this section will be updated upon publication. For now, please run `citaiton("GRETA")` in R for full citation including the DOI ([10.5281/zenodo.6940757](https://doi.org/10.5281/zenodo.6940757)).
 
