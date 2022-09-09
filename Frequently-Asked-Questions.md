@@ -1,6 +1,6 @@
 Below are several common questions. More will be added as similar issues arise in the [issues section](https://github.com/ytakemon/GRETA/issues).
 
-* [Package citation](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-how-do-i-cite-this-package)
+* [Package citation](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-how-to-cite-this-package)
 * [Download other DepMap data versions](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-how-to-download-and-use-other-versions-of-depmap-data)
 * [Interpret genetic screen results](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-how-to-interpret-the-genetic-screening-results-from-gi_screen)
 * [Interpret essentiality network results](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-how-to-interpret-the-essentiality-network-results-from-coessential_map)
