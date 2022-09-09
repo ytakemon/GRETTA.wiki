@@ -1,25 +1,20 @@
 Below are several common questions. More will be added as similar issues arise in the [issues section](https://github.com/ytakemon/GRETA/issues).
 
-* []
-* []
+* [Package citation](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-how-do-i-cite-this-package)
+* [Download other DepMap data versions](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-how-to-download-and-use-other-versions-of-depmap-data)
+* [Interpret genetic screen results](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-how-to-interpret-the-genetic-screening-results-from-gi_screen)
+* [Interpret essentiality network results](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-how-to-interpret-the-essentiality-network-results-from-coessential_map)
+* [Determine zygosity](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-how-does-GETA-determine-zygosity)
+* [Perform context-specific analyses](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-how-to-perform-context-specific-genetic-screens-or-essentiality-network-analyses)
+* [Using the Singularity container]()
+* [GINI, GINIR, GRETA?](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-wasnt-this-package-called-gini-or-ginir-why-the-name-change)
 
+***
 
-
-
-
-
-
-
-
-
-
-
-
-
-## Q: How do I cite this package?
+## Q: How to cite this package?
 **A:** A manuscript is currently being prepared this section will be updated upon publication. For now, please run `citaiton("GRETA")` in R for full citation including the DOI ([10.5281/zenodo.6940757](https://doi.org/10.5281/zenodo.6940757)).
 
-## Q: How do I download and use other versions of DepMap data?
+## Q: Ho to download and use other versions of DepMap data?
 **A:** Currently, one DepMap version will be prepared and accessible on this GitHub page per year. Please download the following version using the code provided below:
 ```
 # 20Q1
@@ -33,21 +28,22 @@ wget https://github.com/ytakemon/GRETA/raw/main/Additional_DepMap_data_versions/
 ```
 
 
-## Q: How do I interpret the genetic screening results from `GI_screen()`?
+## Q: How to interpret the genetic screening results from `GI_screen()`?
 **A:** Coming soon...
 
 
-## Q: How do I interpret the essentiality network results from `coessential_map()`?
+## Q: How to interpret the essentiality network results from `coessential_map()`?
 **A:** Coming soon...
 
 
-## Q: How do you determine zygosity?
+## Q: How does GRETA determine zygosity?
 **A:** Coming soon...
 
 
-## Q: How do I perform context-specific genetic screens or essentiality network analyses?
+## Q: How to perform context-specific genetic screens or essentiality network analyses?
 **A:** Coming soon...
 
+## Q: How to run Singularity?
 
 ## Q: Wasn't this package called GINI or GINIR? Why the name change?
 **A:** Yes this package used to be called GINI, then GINIR, and now GRETA. 
