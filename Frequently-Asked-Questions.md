@@ -20,10 +20,10 @@ Specific applications:
 
 # About GRETA: 
 ## Q: How to cite this package?
-**A:** A manuscript is currently being prepared. This section will be updated upon publication. For now, please run citation("GRETA")` in R for full citation including the DOI ([10.5281/zenodo.6940757](https://doi.org/10.5281/zenodo.6940757)).
+A manuscript is currently being prepared. This section will be updated upon publication. For now, please run citation("GRETA")` in R for full citation including the DOI ([10.5281/zenodo.6940757](https://doi.org/10.5281/zenodo.6940757)).
 
 ## Q: How does GRETA determine zygosity?
-**A:** Copy number (CN) data by DepMap is provided as log2(relative CN + 1) so that a diploid cell with two alleles with be one. We infer zygosity by binning CN based on hard thresholds that we have set and the following thresholds are:
+Copy number (CN) data by DepMap is provided as log2(relative CN + 1) so that the CN of a diploid cell with two alleles is one. We infer zygosity by binning cells by CN based on hard thresholds that we have set:
  
 * Amplified >= 1.25
 * Neutral < 1.25 & >= 0.75 
@@ -31,9 +31,9 @@ Specific applications:
 * Deep loss <= 0.25
 
 ## Q: Wasn't this package called GINI or GINIR? Why the name change?
-**A:** Yes, this package used to be called GINI, then GINIR, and now GRETA. 
+This package used to be called GINI, then GINIR, and now GRETA. 
 
-**TLDR version:** People (who decides the fate of my PhD candidacy) told me they didn't like the name, so I pivoted as I am a people pleaser.
+**TLDR version:** People (who decide the fate of my Ph.D. candidacy) told me they didn't like the name, so I pivoted as I am a people pleaser.
 
 **Long version:** My Ph.D. committee member pointed out that GINI (Genetic Interaction Network Identifier) was an overused acronym, which was true (see [Gini coefficient](https://en.wikipedia.org/wiki/Gini_coefficient), [GINI impurity for decision trees](https://en.wikipedia.org/wiki/Decision_tree_learning#Gini_impurity), etc.)... As a result, I stuck an `R` behind the name, GINIR (Genetic Interaction Network IdentifieR), to give it an R-programming vibe, which my PI said sounded weird (He pronounced it 
 "Guh-nerr"). So then I re-re-named the package to GRETA (Genetic inteRaction and EssenTiality mApper), and people generally seem to react positively to it. I am hoping that GRETA sticks! 
@@ -43,7 +43,7 @@ Specific applications:
 # Accessing data:
 
 ## Q: How to download and use other versions of DepMap data?
-**A:** Currently, one DepMap version will be prepared and accessible on this GitHub page per year. Please download the following version using the code provided below:
+Currently, one DepMap version will be prepared and accessible on this GitHub page per year. Please download the following version using the code provided below:
 ```
 # 20Q1
 wget https://github.com/ytakemon/GRETA/raw/main/GRETA_DepMap_20Q1_data.tar.gz
@@ -59,7 +59,7 @@ wget https://github.com/ytakemon/GRETA/raw/main/Additional_DepMap_data_versions/
 
 # Interpreting results:
 ## Q: How to interpret the genetic screening results from `GI_screen()`?
-**A:** Output from `GI_screen()` provides a data frame with a list of all screened genes and their Interaction_score. A positive Interaction_score indicates a lethal genetic interaction and a negative Interaction score indicates an alleviating interaction. Users can set thresholds of their choosing but we suggest starting with the following filters to discover candidate interactors: 
+Output from `GI_screen()` provides a data frame with a list of all screened genes and their Interaction_score. A positive Interaction_score indicates a lethal genetic interaction, and a negative Interaction score indicates an alleviating interaction. Users can set thresholds of their choosing, but we suggest starting with the following filters to discover candidate interactors: 
 
 ```
 screen_results %>% 
@@ -76,7 +76,7 @@ References for understanding genetic interaction networks:
 * Tsherniak, A., et al. Cell. 2017](https://doi.org/10.1016/j.cell.2017.06.010)
 
 ## Q: How to interpret the essentiality network results from `coessential_map()`?
-**A:** Output from `coessential_map()` provides a data frame with Pearson correlation coefficient output of each pair-wise comparison against a user's gene of interest. The `estimate` column provide the coefficient score thus a score of 1 incidates a perfect correlation  (co-essential genes) and a score of -1 indicates a perfect anti-correlation (anti-essential gene). A gene is considered to be a candidate co-/anti-essential gene if p-value < 0.05 and passed the inflection point of the positive and negative curves.
+Output from `coessential_map()` provides a data frame with Pearson correlation coefficient output of each pair-wise comparison against a user's gene of interest. The `estimate` column provides the coefficient score; thus, a score of 1 indicates a perfect correlation  (co-essential genes), and a score of -1 indicates a perfect anti-correlation (anti-essential gene). A gene is considered a candidate co-/anti-essential gene if p-value < 0.05 and passes the inflection point of the positive and negative curves.
 
 References for understanding essential gene networks:
 * [Wainberg et al. Nat. Genet. 2021](https://doi.org/10.1038/s41588-021-00840-z)
@@ -87,7 +87,7 @@ References for understanding essential gene networks:
 
 # Specific applications:
 ## Q: How to run Singularity?
-**A:** For this you will need to install Singularity. Please refer to their [documentation](https://docs.sylabs.io/guides/3.5/user-guide/quick_start.html#quick-installation-steps).
+For this, you will need to install Singularity. Please refer to their [documentation](https://docs.sylabs.io/guides/3.5/user-guide/quick_start.html#quick-installation-steps).
 
 Once Singularity is installed, follow these steps on your command line/terminal to interact with R sessions. 
 
@@ -107,16 +107,48 @@ Singularity> R
 
 Within R:
 ```
-# DepMap data are pre-installed into the container and can be found here:
+# DepMap data are pre-installed into the container and are here:
 list.files("/home/GRETA/data/20Q1/data/")
 
-# Necessary packages have already been installed, and thus can be loaded directly
+# Necessary packages have been installed and thus can be loaded directly
 library(GRETA)
 library(tidyverse)
 ```
 
 ## Q: How can context-specific genetic screens or essentiality network analyses be performed?
-**A:** Coming soon...
 
+For the genetic interaction screen, context-specific cell lines can be selected in two ways: 
+1. Using optional arguments provided in `select_cell_lines()`. See `?select_cell_lines` in R for more info.
+
+```
+# List of optional arguments 
+select_cell_lines(
+  Input_gene = NULL,
+  Input_AA_change = NULL,
+  Input_disease = NULL,
+  Input_disease_subtype = NULL,
+  data_dir = NULL)
+
+# Example selecting TP53 mutants only in SCLC subtypes
+select_cell_lines(Input_gene = "TP53",
+  Input_disease = "Lung Cancer",
+  Input_disease_subtype = "Small Cell Lung Cancer (SCLC)",
+  data_dir = "/path/to/DepMap_data/")
+```
+1. Manual selection
+```
+# If you already have specific cell lines in mind to use as mutant and controls, you can also manually set them:
+
+custom_controls <- c("ACH-000001", "ACH-000002", "ACH-000003")
+custom_mutants <- c("ACH-000010", "ACH-000011", "ACH-000012")
+
+screen_results <- GI_screen(
+  control_IDs = custom_controls, 
+  mutant_IDs = custom_mutants,
+  core_num = 5, # depends on how many cores you have  
+  output_dir = "path/to/results/folder/", # Will save your results here as well as in the variable
+  data_dir = GRETA_data_dir,
+  test = FALSE)
+```
 
  
