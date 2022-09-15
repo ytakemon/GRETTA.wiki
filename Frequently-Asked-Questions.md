@@ -103,8 +103,8 @@ wget https://raw.githubusercontent.com/ytakemon/GRETA/main/Singularity/ARID1A_tu
 # Pull the GRETA container on Sylabs, https://cloud.sylabs.io/library/ytakemon/greta/greta
 singularity pull --arch amd64 library://ytakemon/greta/greta:latest
 
-# Run ARID1A tutorial, may take several hours depending on how many threads you have access to. 
-singularity run greta_latest.sif ARID1A_tutorial.R 
+# Run ARID1A tutorial, may take several hours depending on how many threads you have access to. Here we use 40 threads. Please adjust accordingly.
+singularity run greta_latest.sif ARID1A_tutorial.R 40
 ```
 
 You should see the following files in `./output/`:
