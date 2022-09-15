@@ -89,11 +89,35 @@ References for understanding essential gene networks:
 ## Q: How to run Singularity?
 For this, you will need to install Singularity. Please refer to their [documentation](https://docs.sylabs.io/guides/3.5/user-guide/quick_start.html#quick-installation-steps).
 
-Once Singularity is installed, follow these steps on your command line/terminal to interact with R sessions. 
+There are two ways you can choose to interact with GRETA:
+1. Externally
+2. Within the container
+
+## 1. External method
+Here we show you how to run an R script containing all code necessary to reproduce the tutorial.
+
+```
+# On terminal/shell, download the R script containing the ARID1A tutorial
+wget https://raw.githubusercontent.com/ytakemon/GRETA/main/Singularity/ARID1A_tutorial.R
+
+# Pull the GRETA container on Sylabs, https://cloud.sylabs.io/library/ytakemon/greta/greta
+singularity pull --arch amd64 library://ytakemon/greta/greta:latest
+
+# Run ARID1A tutorial, may take several hours depending on how many threads you have access to. 
+singularity run greta_latest.sif ARID1A_tutorial.R 
+```
+
+You should see the following files in `./output/`:
+* GINI_coessentiality_network_results.csv
+* GRETA_GI_screen_results.csv
+* Tutorial_ARID1A_essentiality_ranked_plot.pdf
+* Tutorial_ARID1A_GI_ranked_plot.pdf
+
+## 2. Within container method
 
 ```
 # Pull GRETA container from Sylabs
-$ singularity pull --arch amd64 library://ytakemon/greta/greta:0.4.1
+singularity pull --arch amd64 library://ytakemon/greta/greta:latest
 
 # Open interactive container
 # singularity shell greta_0.4.1.sif
@@ -108,11 +132,13 @@ Singularity> R
 Within R:
 ```
 # DepMap data are pre-installed into the container and are here:
-list.files("/home/GRETA/data/20Q1/data/")
+list.files("/opt/GRETA/data/20Q1/data/")
 
 # Necessary packages have been installed and thus can be loaded directly
 library(GRETA)
 library(tidyverse)
+
+# Ready to follow tutorial on the main page: https://github.com/ytakemon/GRETA
 ```
 
 ## Q: How can context-specific genetic screens or essentiality network analyses be performed?
