@@ -93,6 +93,24 @@ There are two ways you can choose to interact with GRETA:
 1. Externally
 2. Within the container
 
+> A warning may appear after pulling the image that can either be ignored or verified. 
+> ``` 
+> WARNING: unable to verify container: greta_latest.sif
+> WARNING: Skipping container verification
+> ```
+> To verify:
+> ```
+> singularity verify greta_latest.sif
+> ```
+> ```
+> Container is signed by 1 key(s):
+> 
+> Verifying partition: FS:
+> 8A189A7929B18DBE38DC651806AF5BD75B1CC530
+> [LOCAL]   Yuka Takemon <ytakemon@users.noreply.github.com>
+> [OK]      Data integrity verified
+> ```
+
 ## 1. External method
 Here we show you how to run an R script containing all code necessary to reproduce the tutorial.
 
