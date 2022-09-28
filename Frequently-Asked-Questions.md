@@ -20,7 +20,9 @@ Specific applications:
 
 # About GRETA: 
 ## Q: How to cite this package?
-A manuscript is currently being prepared. This section will be updated upon publication. For now, please run citation("GRETA")` in R for full citation including the DOI ([10.5281/zenodo.6940757](https://doi.org/10.5281/zenodo.6940757)).
+A manuscript describing GRETA and its usage is now available on [BioRxiv (Takemon, Y. and Marra, MA., 2020)](https://doi.org/10.1101/2022.09.21.508787).
+
+Each GRETA release has also been archived and made citable on Zenodo. Running `citation("GRETA")` in R for the full citation including the DOI ([10.5281/zenodo.6940757](https://doi.org/10.5281/zenodo.6940757)).
 
 ## Q: How does GRETA determine zygosity?
 Copy number (CN) data by DepMap is provided as log2(relative CN + 1) so that the CN of a diploid cell with two alleles is one. We infer zygosity by binning cells by CN based on hard thresholds that we have set:
@@ -214,10 +216,10 @@ coessential_map(
 # Example essentiality analysis for ARID1A in Lung Cancer cell lines only:
 res <- coessential_map(
        Input_gene = "ARID1A",
-       Input_disease = "Lung Cancer,
+       Input_disease = "Lung Cancer",
        core_num = 4,
        output_dir = "path/to/results/folder/", # Will save your results here as well as in the variable
-       data_dir = G"/path/to/DepMap_data/",
+       data_dir = "/path/to/DepMap_data/"
      )
 ```
 1. Manual selection
@@ -231,7 +233,7 @@ res <- coessential_map(
        Input_cell_lines = custom_line_list,
        core_num = 4,
        output_dir = "path/to/results/folder/", # Will save your results here as well as in the variable
-       data_dir = G"/path/to/DepMap_data/",
+       data_dir = "/path/to/DepMap_data/"
      )
 ```
  
