@@ -1,30 +1,30 @@
-Below are several common questions. More will be added as similar issues arise in the [issues section](https://github.com/ytakemon/GRETA/issues).
+Below are several common questions. More will be added as similar issues arise in the [issues section](https://github.com/ytakemon/GRETTA/issues).
 
-About GRETA: 
-* [Package citation](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-how-to-cite-this-package)
-* [Determine zygosity](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-how-does-greta-determine-zygosity)
-* [GINI, GINIR, GRETA?](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-wasnt-this-package-called-gini-or-ginir-why-the-name-change)
+About GRETTA: 
+* [Package citation](https://github.com/ytakemon/GRETTA/wiki/Frequently-Asked-Questions#q-how-to-cite-this-package)
+* [Determine zygosity](https://github.com/ytakemon/GRETTA/wiki/Frequently-Asked-Questions#q-how-does-gretTa-determine-zygosity)
+* [GINI, GINIR, GRETA, GRETTA?](https://github.com/ytakemon/GRETTA/wiki/Frequently-Asked-Questions#q-wasnt-this-package-called-gini-or-ginir-why-the-name-change)
 
 Accessing data:
-* [Download other DepMap data versions](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-how-to-download-and-use-other-versions-of-depmap-data)
+* [Download other DepMap data versions](https://github.com/ytakemon/GRETTA/wiki/Frequently-Asked-Questions#q-how-to-download-and-use-other-versions-of-depmap-data)
 
 Interpreting results:
-* [Interpret genetic screen results](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-how-to-interpret-the-genetic-screening-results-from-gi_screen)
-* [Interpret essentiality network results](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-how-to-interpret-the-essentiality-network-results-from-coessential_map)
+* [Interpret genetic screen results](https://github.com/ytakemon/GRETTA/wiki/Frequently-Asked-Questions#q-how-to-interpret-the-genetic-screening-results-from-gi_screen)
+* [Interpret essentiality network results](https://github.com/ytakemon/GRETTA/wiki/Frequently-Asked-Questions#q-how-to-interpret-the-essentiality-network-results-from-coessential_map)
 
 Specific applications:
-* [Using the Singularity container](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-how-to-run-singularity)
-* [Perform context-specific analyses](https://github.com/ytakemon/GRETA/wiki/Frequently-Asked-Questions#q-how-can-context-specific-genetic-screens-or-essentiality-network-analyses-be-performed)
+* [Using the Singularity container](https://github.com/ytakemon/GRETTA/wiki/Frequently-Asked-Questions#q-how-to-run-singularity)
+* [Perform context-specific analyses](https://github.com/ytakemon/GRETTA/wiki/Frequently-Asked-Questions#q-how-can-context-specific-genetic-screens-or-essentiality-network-analyses-be-performed)
 
 ***
 
-# About GRETA: 
+# About GRETTA: 
 ## Q: How to cite this package?
-A manuscript describing GRETA and its usage is now available on [BioRxiv (Takemon, Y. and Marra, MA., 2020)](https://doi.org/10.1101/2022.09.21.508787).
+A manuscript describing GRETTA and its usage is now available on [BioRxiv (Takemon, Y. and Marra, MA., 2020)](https://doi.org/10.1101/2022.09.21.508787).
 
-Each GRETA release has also been archived and made citable on Zenodo. Running `citation("GRETA")` in R for the full citation including the DOI ([10.5281/zenodo.6940757](https://doi.org/10.5281/zenodo.6940757)).
+Each GRETTA release has also been archived and made citable on Zenodo. Running `citation("GRETTA")` in R for the full citation including the DOI ([10.5281/zenodo.6940757](https://doi.org/10.5281/zenodo.6940757)).
 
-## Q: How does GRETA determine zygosity?
+## Q: How does GRETTA determine zygosity?
 Copy number (CN) data by DepMap is provided as log2(relative CN + 1) so that the CN of a diploid cell with two alleles is one. We infer zygosity by binning cells by CN based on hard thresholds that we have set:
  
 * Amplified >= 1.25
@@ -32,13 +32,15 @@ Copy number (CN) data by DepMap is provided as log2(relative CN + 1) so that the
 * Shallow loss < 0.75 & > 0.25
 * Deep loss <= 0.25
 
-## Q: Wasn't this package called GINI or GINIR? Why the name change?
-This package used to be called GINI, then GINIR, and now GRETA. 
+A detailed description can be found on [BioRxiv (Takemon, Y. and Marra, MA., 2020)](https://doi.org/10.1101/2022.09.21.508787).
+
+## Q: Wasn't this package called GINI, GINIR, or GRETA? Why the name change?
+This package used to be called GINI, GINIR, GRETA, or GRETTA. 
 
 **TLDR version:** People (who decide the fate of my Ph.D. candidacy) told me they didn't like the name, so I pivoted as I am a people pleaser.
 
 **Long version:** My Ph.D. committee member pointed out that GINI (Genetic Interaction Network Identifier) was an overused acronym, which was true (see [Gini coefficient](https://en.wikipedia.org/wiki/Gini_coefficient), [GINI impurity for decision trees](https://en.wikipedia.org/wiki/Decision_tree_learning#Gini_impurity), etc.)... As a result, I stuck an `R` behind the name, GINIR (Genetic Interaction Network IdentifieR), to give it an R-programming vibe, which my PI said sounded weird (He pronounced it 
-"Guh-nerr"). So then I re-re-named the package to GRETA (Genetic inteRaction and EssenTiality mApper), and people generally seem to react positively to it. I am hoping that GRETA sticks! 
+"Guh-nerr"). So then I re-re-named the package to GRETA (Genetic inteRaction and EssenTiality mApper), and people generally seem to react positively to it. However, in the process of submitting this package to Bioconductor, I realized that the lower case `greta` was already a package on CRAN. Therefore, its now GETTA with an extra T (Genetic inteRaction and EssenTialiTy mApper)! I am hoping that GRETTA sticks! 
 
 ***
 
@@ -48,13 +50,13 @@ This package used to be called GINI, then GINIR, and now GRETA.
 Currently, one DepMap version will be prepared and accessible on this GitHub page per year. Please download the following version using the code provided below:
 ```
 # 20Q1
-wget https://github.com/ytakemon/GRETA/raw/main/GRETA_DepMap_20Q1_data.tar.gz
+wget https://github.com/ytakemon/GRETTA/raw/main/GRETTA_DepMap_20Q1_data.tar.gz
 
 # 21Q4
-wget https://github.com/ytakemon/GRETA/raw/main/Additional_DepMap_data_versions/21Q4/GRETA_DepMap_21Q4_data.tar.gz
+wget https://github.com/ytakemon/GRETTA/raw/main/Additional_DepMap_data_versions/21Q4/GRETTA_DepMap_21Q4_data.tar.gz
 
 # 22Q2
-wget https://github.com/ytakemon/GRETA/raw/main/Additional_DepMap_data_versions/22Q1/GRETA_DepMap_22Q2_data.tar.gz
+wget https://github.com/ytakemon/GRETTA/raw/main/Additional_DepMap_data_versions/22Q1/GRETTA_DepMap_22Q2_data.tar.gz
 ```
 
 ***
@@ -91,18 +93,18 @@ References for understanding essential gene networks:
 ## Q: How to run Singularity?
 For this, you will need to install Singularity. Please refer to their [documentation](https://docs.sylabs.io/guides/3.5/user-guide/quick_start.html#quick-installation-steps).
 
-There are two ways you can choose to interact with GRETA:
+There are two ways you can choose to interact with GRETTA:
 1. Externally
 2. Within the container
 
 > A warning may appear after pulling the image that can either be ignored or verified. 
 > ``` 
-> WARNING: unable to verify container: greta_latest.sif
+> WARNING: unable to verify container: gretta_latest.sif
 > WARNING: Skipping container verification
 > ```
 > To verify:
 > ```
-> singularity verify greta_latest.sif
+> singularity verify gretta_latest.sif
 > ```
 > ```
 > Container is signed by 1 key(s):
@@ -117,48 +119,62 @@ There are two ways you can choose to interact with GRETA:
 Here we show you how to run an R script containing all code necessary to reproduce the tutorial.
 
 ```
-# On terminal/shell, download the R script containing the ARID1A tutorial
-wget https://raw.githubusercontent.com/ytakemon/GRETA/main/Singularity/ARID1A_tutorial.R
+## On terminal/shell
+# Create a directory for GRETTA
+mkdir GRETTA_tutorial
+cd GRETTA_tutorial
 
-# Pull the GRETA container on Sylabs, https://cloud.sylabs.io/library/ytakemon/greta/greta
-singularity pull --arch amd64 library://ytakemon/greta/greta:latest
+# Download the R script containing the ARID1A tutorial
+wget https://raw.githubusercontent.com/ytakemon/GRETTA/main/Singularity/ARID1A_tutorial.R
 
-# Run ARID1A tutorial, may take several hours depending on how many threads you have access to. Here we use 40 threads. Please adjust accordingly.
-singularity run greta_latest.sif ARID1A_tutorial.R 40
+# Download the 22Q2 data set and extract 
+wget https://www.bcgsc.ca/downloads/ytakemon/GRETTA/22Q2/GRETTA_DepMap_22Q2_data.tar.gz
+tar -zxvf GRETTA_DepMap_22Q2_data.tar.gz
+
+# Pull the GRETTA container on Sylabs, https://cloud.sylabs.io/library/ytakemon/gretta/gretta
+singularity pull --arch amd64 library://ytakemon/gretta/gretta:latest
+
+# Run ARID1A tutorial, may take several hours depending on how many threads you have access to. Here we use 20 threads. Please adjust accordingly.
+singularity run gretta_latest.sif ARID1A_tutorial.R 20 data/
 ```
 
 You should see the following files in `./output/`:
 * GINI_coessentiality_network_results.csv
-* GRETA_GI_screen_results.csv
+* GRETTA_GI_screen_results.csv
 * Tutorial_ARID1A_essentiality_ranked_plot.pdf
 * Tutorial_ARID1A_GI_ranked_plot.pdf
 
 ## 2. Within container method
 
 ```
-# Pull GRETA container from Sylabs
-singularity pull --arch amd64 library://ytakemon/greta/greta:latest
+## On terminal/shell
+# Create a directory for GRETTA
+mkdir GRETTA_tutorial
+cd GRETTA_tutorial
+
+# Download the R script containing the ARID1A tutorial
+wget https://raw.githubusercontent.com/ytakemon/GRETTA/main/Singularity/ARID1A_tutorial.R
+
+# Download the 22Q2 data set and extract 
+wget https://www.bcgsc.ca/downloads/ytakemon/GRETTA/22Q2/GRETTA_DepMap_22Q2_data.tar.gz
+tar -zxvf GRETTA_DepMap_22Q2_data.tar.gz
+
+# Pull the GRETTA container on Sylabs, https://cloud.sylabs.io/library/ytakemon/gretta/gretta
+singularity pull --arch amd64 library://ytakemon/gretta/gretta:latest
 
 # Open interactive container
-# singularity shell greta_0.4.1.sif
-```
+# singularity shell gretta_latest.sif
 
-Inside the container:
-```
+## Inside the container:
 # Open pre-configured R
 Singularity> R
-```
 
-Within R:
-```
-# DepMap data are pre-installed into the container and are here:
-list.files("/opt/GRETA/data/20Q1/data/")
-
+## Within R:
 # Necessary packages have been installed and thus can be loaded directly
-library(GRETA)
-library(tidyverse)
+> library(GRETTA)
+> library(tidyverse)
 
-# Ready to follow tutorial on the main page: https://github.com/ytakemon/GRETA
+# Ready to follow tutorial on the main page: https://github.com/ytakemon/GRETTA
 ```
 
 ## Q: How can context-specific genetic screens or essentiality network analyses be performed?
@@ -169,16 +185,16 @@ For the **genetic interaction screen**, context-specific cell lines can be selec
 ```
 # List of optional arguments 
 select_cell_lines(
-  Input_gene = NULL,
-  Input_AA_change = NULL,
-  Input_disease = NULL,
-  Input_disease_subtype = NULL,
+  input_gene = NULL,
+  input_AA_change = NULL,
+  input_disease = NULL,
+  input_disease_subtype = NULL,
   data_dir = NULL)
 
 # Example selecting TP53 mutants only in SCLC subtypes
-select_cell_lines(Input_gene = "TP53",
-  Input_disease = "Lung Cancer",
-  Input_disease_subtype = "Small Cell Lung Cancer (SCLC)",
+select_cell_lines(input_gene = "TP53",
+  input_disease = "Lung Cancer",
+  input_disease_subtype = "Small Cell Lung Cancer (SCLC)",
   data_dir = "/path/to/DepMap_data/")
 ```
 1. Manual selection
@@ -193,7 +209,7 @@ screen_results <- GI_screen(
   mutant_IDs = custom_mutants,
   core_num = 5, # depends on how many cores you have  
   output_dir = "path/to/results/folder/", # Will save your results here as well as in the variable
-  data_dir = GRETA_data_dir,
+  data_dir = GRETTA_data_dir,
   test = FALSE)
 ```
 
@@ -203,9 +219,9 @@ For the **essentiality network analysis**, context-specific cell lines can be se
 ```
 # List of optional arguments 
 coessential_map(
-       Input_gene = NULL,
-       Input_disease = NULL,
-       Input_cell_lines = NULL,
+       input_gene = NULL,
+       input_disease = NULL,
+       input_cell_lines = NULL,
        core_num = NULL,
        output_dir = NULL,
        data_dir = NULL,
@@ -215,8 +231,8 @@ coessential_map(
 
 # Example essentiality analysis for ARID1A in Lung Cancer cell lines only:
 res <- coessential_map(
-       Input_gene = "ARID1A",
-       Input_disease = "Lung Cancer",
+       input_gene = "ARID1A",
+       input_disease = "Lung Cancer",
        core_num = 4,
        output_dir = "path/to/results/folder/", # Will save your results here as well as in the variable
        data_dir = "/path/to/DepMap_data/"
@@ -229,8 +245,8 @@ res <- coessential_map(
 custom_line_list <- c("ACH-000001", "ACH-000002", "ACH-000003",...)
 
 res <- coessential_map(
-       Input_gene = "ARID1A",
-       Input_cell_lines = custom_line_list,
+       input_gene = "ARID1A",
+       input_cell_lines = custom_line_list,
        core_num = 4,
        output_dir = "path/to/results/folder/", # Will save your results here as well as in the variable
        data_dir = "/path/to/DepMap_data/"
