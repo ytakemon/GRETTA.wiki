@@ -56,7 +56,10 @@ wget https://github.com/ytakemon/GRETTA/raw/main/GRETTA_DepMap_20Q1_data.tar.gz
 wget https://github.com/ytakemon/GRETTA/raw/main/Additional_DepMap_data_versions/21Q4/GRETTA_DepMap_21Q4_data.tar.gz
 
 # 22Q2
-wget https://github.com/ytakemon/GRETTA/raw/main/Additional_DepMap_data_versions/22Q1/GRETTA_DepMap_22Q2_data.tar.gz
+wget https://github.com/ytakemon/GRETTA/raw/main/Additional_DepMap_data_versions/22Q2/GRETTA_DepMap_22Q2_data.tar.gz
+
+# 23Q4
+wget https://github.com/ytakemon/GRETTA/raw/main/Additional_DepMap_data_versions/23Q4/GRETTA_DepMap_23Q4_data.tar.gz
 ```
 
 ***
